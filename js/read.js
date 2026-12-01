@@ -32,6 +32,8 @@ async function renderTable(search) {
     if (search === undefined) search = searchInput.value;
     search = String(search).trim();
 
+    // Show a loading message the first time, while the list is still empty.
+    if (students.length === 0) showMessage('Loading...');
     const requestId = ++latestRequest;
     const endpoint = search ? 'read.php?search=' + encodeURIComponent(search) : 'read.php';
     const result = await apiRequest(endpoint, 'GET');
