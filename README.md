@@ -2,7 +2,7 @@
 
 **Group 8** · Repository: `student-records-crud`
 
-Team motto: TBD
+Team motto: Update with care, ship with pride.
 
 
 ## Project Description
