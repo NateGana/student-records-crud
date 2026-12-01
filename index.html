@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,90 +8,156 @@
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <div class="top">
-        <h1>Student Records Manager</h1>
-        <h5>Manage Student Records</h5>
-    </div>
-    <button class="add" id="add-btn">+ Add Student</button>
 
-    <form id="student-form" class="student-form" hidden>
-        <input type="hidden" id="student-id">
+    <div class="container">
 
-        <input type="text" id="name" placeholder="Full name" required>
-        <input type="text" id="course" placeholder="Course (e.g. BSIT)" required>
-        <input type="number" id="year" placeholder="Year level" min="1" max="5" required>
+        <header class="top">
+            <div>
+                <h1>Student Records Manager</h1>
+                <p>Manage and organize student information</p>
+            </div>
 
-        <button type="submit" id="save-btn">Add Student</button>
-        <button type="button" id="cancel-btn" hidden>Cancel</button>
-    </form>
+            <button class="add" id="add-btn">
+                + Add Student
+            </button>
+        </header>
 
-    <!-- READ: Member 3 -->
-    <input type="search" id="search" class="search" placeholder="Search by name or course">
+        <section class="dashboard">
+            <div class="stat-card">
+                <span>Total Students</span>
+                <h2 id="total-students">0</h2>
+            </div>
+            <div class="stat-card">
+                <span>Available Courses</span>
+                <h2 id="total-courses">0</h2>
+            </div>
+        </section>
 
-    <div class='table-wrapper'>
-        <table id="student-table">
-            <thead>
-                <tr>
-                    <th>Name</th>
-                    <th>Course</th>
-                    <th>Year</th>
-                    <th>Actions</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                        <td><p class="name">cyrus ken orilleneda</p></td>
-                        <td><h4>BSCS</h4></td>
-                        <td><h4>4th Year</h4></td>
-                        <td><button>Edit</button></td>
-                </tr>
-                <tr>
+        <section class="records">
+            <div class="records-header">
+                <div>
+                    <h2>Student Records</h2>
+                    <p>View and manage registered students</p>
+                </div>
 
-                        <td><p class="name">ken</p></td>
-                        <td><h4>BSCS</h4></td>
-                        <td><h4>4th Year</h4></td>
-                        <td><button>Edit</button></td>
+                <input
+                    type="search"
+                    id="search"
+                    class="search"
+                    placeholder="Search name or course..."
+                >
+            </div>
 
-                </tr>
-                <tr>
-                        <td><p class="name">cyrus ken orilleneda</p></td>
-                        <td><h4>BSCS</h4></td>
-                        <td><h4>4th Year</h4></td>
-                        <td><button>Edit</button></td>
-                </tr>
-                <tr>
+            <div class="table-wrapper">
+                <table id="student-table">
+                    <thead>
+                        <tr>
+                            <th>Student Name</th>
+                            <th>Course</th>
+                            <th>Year Level</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
 
-                        <td><p class="name">ken</p></td>
-                        <td><h4>BSCS</h4></td>
-                        <td><h4>4th Year</h4></td>
-                        <td><button>Edit</button></td>
+                    <tbody id="student-list">
+                        
+                    </tbody>
+                </table>
+            </div>
+        </section>
 
-                </tr>
-                <tr>
-                        <td><p class="name">cyrus ken orilleneda</p></td>
-                        <td><h4>BSCS</h4></td>
-                        <td><h4>4th Year</h4></td>
-                        <td><button>Edit</button></td>
-                </tr>
-                <tr>
-
-                        <td><p class="name">ken</p></td>
-                        <td><h4>BSCS</h4></td>
-                        <td><h4>4th Year</h4></td>
-                        <td><button>Edit</button></td>
-
-                </tr>
-                
-            </tbody>
-        </table>
     </div>
 
-    <script src="js/open-modal.js"></script>
-    <!-- api.js must load first because the other files use apiRequest() -->
+    <!-- ADD / EDIT MODAL -->
+    <div class="modal-overlay" id="student-modal">
+        <div class="modal">
+
+            <div class="modal-header">
+                <div>
+                    <h2 id="modal-title">Add Student</h2>
+                    <p id="modal-description">Enter student information below.</p>
+                </div>
+
+                <button class="close-btn" id="close-modal">&times;</button>
+            </div>
+
+            <form id="student-form">
+
+                <input type="hidden" id="student-id">
+
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input
+                        type="text"
+                        id="name"
+                        placeholder="Enter full name"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="course">Course</label>
+                    <input
+                        type="text"
+                        id="course"
+                        placeholder="e.g. BSIT"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="year">Year Level</label>
+                    <select id="year" required>
+                        <option value="">Select year level</option>
+                        <option value="1">1st Year</option>
+                        <option value="2">2nd Year</option>
+                        <option value="3">3rd Year</option>
+                        <option value="4">4th Year</option>
+                    </select>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" class="cancel-btn" id="cancel-btn">
+                        Cancel
+                    </button>
+
+                    <button type="submit" class="save-btn" id="save-btn">
+                        Add Student
+                    </button>
+                </div>
+
+            </form>
+        </div>
+    </div>
+
+    <!-- DELETE CONFIRMATION MODAL -->
+    <div class="modal-overlay" id="delete-modal">
+        <div class="modal delete-modal">
+
+            <div class="delete-icon">!</div>
+
+            <h2>Delete Student?</h2>
+            <p>Are you sure you want to remove this student record? This action cannot be undone.</p>
+
+            <div class="modal-actions">
+                <button class="cancel-btn" id="cancel-delete">
+                    Cancel
+                </button>
+
+                <button class="delete-btn" id="confirm-delete">
+                    Delete Student
+                </button>
+            </div>
+
+        </div>
+    </div>
+
     <script src="js/api.js"></script>
+    <script src="js/open-modal.js"></script>
     <script src="js/create.js"></script>
     <script src="js/update.js"></script>
     <script src="js/delete.js"></script>
     <script src="js/read.js"></script>
+
 </body>
 </html>

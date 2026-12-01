@@ -1,23 +1,49 @@
+
+const studentModal = document.getElementById('student-modal');
+const deleteModal = document.getElementById('delete-modal');
+
 const addBtn = document.getElementById('add-btn');
-const studentForm = document.getElementById('student-form');
+const closeModalBtn = document.getElementById('close-modal');
 const cancelBtn = document.getElementById('cancel-btn');
-const saveBtn = document.getElementById('save-btn');
 
-addBtn.addEventListener('click', () => {
-    studentForm.hidden = false;
+const form = document.getElementById('student-form');
 
-    // Reset form for adding
-    studentForm.reset();
-
+function openStudentModal() {
+    form.reset();
     document.getElementById('student-id').value = '';
 
-    saveBtn.textContent = 'Add Student';
-    cancelBtn.hidden = false;
+    document.getElementById('modal-title').textContent = 'Add Student';
+    document.getElementById('modal-description').textContent =
+        'Enter student information below.';
+    document.getElementById('save-btn').textContent = 'Add Student';
+
+    studentModal.classList.add('active');
+}
+
+function closeStudentModal() {
+    studentModal.classList.remove('active');
+    form.reset();
+}
+
+function openDeleteModal() {
+    deleteModal.classList.add('active');
+}
+
+function closeDeleteModal() {
+    deleteModal.classList.remove('active');
+}
+
+addBtn.addEventListener('click', openStudentModal);
+closeModalBtn.addEventListener('click', closeStudentModal);
+cancelBtn.addEventListener('click', closeStudentModal);
+
+document.getElementById('cancel-delete')
+    .addEventListener('click', closeDeleteModal);
+
+studentModal.addEventListener('click', (e) => {
+    if (e.target === studentModal) closeStudentModal();
 });
 
-cancelBtn.addEventListener('click', () => {
-    studentForm.hidden = true;
-    studentForm.reset();
-
-    cancelBtn.hidden = true;
+deleteModal.addEventListener('click', (e) => {
+    if (e.target === deleteModal) closeDeleteModal();
 });
