@@ -1,5 +1,5 @@
 <?php
-// Member 5 (Cyrus Ken D. Orillenedo): Delete feature
+// Member 5 (Crystller B. Ortiz): Delete feature
 require_once '../config/db.php';
 
 // TODO: allow DELETE only, read the id from getJsonInput(),
