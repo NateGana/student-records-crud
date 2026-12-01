@@ -13,6 +13,6 @@ async function deleteStudent(id) {
 
     renderTable();
   } catch (error) {
-    alert("Something went wrong. Please .");
+    alert("Something went wrong. Please try again.");
   }
 }
