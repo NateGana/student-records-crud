@@ -3,6 +3,7 @@
 **Group 8** · Repository: `student-records-crud`
 
 Team motto: Update with care, ship with pride.
+Team motto: When bugs appear, we persevere
 
 
 ## Project Description
