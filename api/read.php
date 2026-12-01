@@ -1,8 +1,4 @@
 <?php
-// Usage:
-//   GET api/read.php               -> all students, sorted by name
-//   GET api/read.php?search=bsit   -> students whose name or course contains "bsit"
-// Responses: 200 {success, data}, 405 wrong method, 500 database error.
 //John Isidore S. Granada: Read feature
 require_once '../config/db.php';
 
