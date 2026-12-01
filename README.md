@@ -2,12 +2,16 @@
 
 **Group 8** · Repository: `student-records-crud`
 
+Team motto: Update with care, ship with pride.
+Team motto: When bugs appear, we persevere
+
+
 ## Project Description
 
 Student Records Manager is a small CRUD web application. It lets users add, view, search, edit and delete student records without reloading the page. The frontend (HTML, CSS, JavaScript) calls PHP endpoints through `fetch()`, and the PHP backend talks to a MySQL/MariaDB database through PDO and returns JSON.
 
 Each student has: **ID, full name, course, year level, and date created.**
-
+   git add README.md
 This project is also a laboratory activity: *Team Code Collaboration with Git & GitHub in VS Code*.
 
 ## Project Objectives
@@ -37,8 +41,8 @@ This project is also a laboratory activity: *Team Code Collaboration with Git & 
 | 2 | Mikaela Denisse J. Del Rosario | CREATE | `feature/create` | `api/create.php`, `js/create.js` |
 | 3 | John Isidore S. Granada | READ | `feature/read` | `api/read.php`, `js/read.js` |
 | 4 | Rhyvac Lawrence B. Hassan | UPDATE | `feature/update` | `api/update.php`, `js/update.js` |
-| 5 | Cyrus Ken D. Orillenedo | DELETE | `feature/delete` | `api/delete.php`, `js/delete.js` |
-| 6 | Crystller B. Ortiz | Frontend UI / CSS styling | `feature/ui-styling` | `css/style.css` |
+| 5 | Crystller B. Ortiz | DELETE | `feature/delete` | `api/delete.php`, `js/delete.js` |
+| 6 | Cyrus Ken D. Orillenedo | Frontend UI / CSS styling | `feature/ui-styling` | `css/style.css`, `js/open-modal.js` |
 
 **Reviewer assignments** (from the professor's table): Member 1 reviews Member 5, Member 2 reviews Member 3, Member 3 reviews Member 4, Member 4 reviews Member 2, Member 5 reviews Member 1. Who reviews Member 6's PR is still to be decided by the group.
 
@@ -151,19 +155,18 @@ If `database.sql` changes later, the Team Leader will announce it and everyone r
 
 ## Current Development Status
 
-This repository currently contains the starter project.
-Some features are still under development and will be completed by their assigned members.
+All features have been merged into `main` through reviewed Pull Requests. The app passes the final testing checklist below, and release `v1.0.0` is published.
 
-| Member | Feature | Files to Complete | Status |
+| Member | Feature | Files | Status |
 |---|---|---|---|
-| Gana | Project Setup / Database / Documentation | README.md, database/seed.sql | Starter prepared |
-| Del Rosario | CREATE | api/create.php, js/create.js | Pending |
-| Granada | READ | api/read.php, js/read.js | Pending |
-| Hassan | UPDATE | api/update.php, js/update.js | Pending |
-| Orillenedo | DELETE | api/delete.php, js/delete.js | Pending |
-| Ortiz | Frontend UI / Styling | css/style.css | Pending |
+| Gana | Project Setup / Database / Documentation | README.md, database/seed.sql | Merged |
+| Del Rosario | CREATE | api/create.php, js/create.js | Merged |
+| Granada | READ | api/read.php, js/read.js | Merged |
+| Hassan | UPDATE | api/update.php, js/update.js | Merged |
+| Ortiz | DELETE | api/delete.php, js/delete.js | Merged |
+| Orillenedo | Frontend UI / Styling | css/style.css, js/open-modal.js | Merged |
 
-Each member must work on their assigned files using their own Git branch. All changes must be submitted through a Pull Request for review before merging into the main branch.
+Each member worked on their assigned files using their own Git branch. All changes were submitted through a Pull Request for review before merging into the main branch.
 
 
 All endpoints accept and return JSON. Every response includes `success` (`true` or `false`). Error responses also include `message`.
@@ -226,8 +229,8 @@ apiRequest("create.php", "POST", { name: "Ana Santos", course: "BSIT", year_leve
 | Del Rosario | `feature/create` |
 | Granada | `feature/read` |
 | Hassan | `feature/update` |
-| Orillenedo | `feature/delete` |
-| Ortiz | `feature/ui-styling` |
+| Ortiz | `feature/delete` |
+| Orillenedo | `feature/ui-styling` |
 
 ### 1. Create your personal branch
 
@@ -296,4 +299,3 @@ git merge main
 - [ ] Delete: asks for confirmation and removes the row
 - [ ] Persistence: records remain after refresh and match phpMyAdmin
 - [ ] Safety: `<b>Test</b>` shows as plain text; `O'Brien` saves without an SQL error
-

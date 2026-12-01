@@ -25,6 +25,19 @@ function makeCell(text) {
     return cell;
 }
 
+// Update the "Total Students" and "Available Courses" counters.
+function updateCounters(list) {
+    const totalStudents = document.getElementById('total-students');
+    const totalCourses = document.getElementById('total-courses');
+    if (!totalStudents || !totalCourses) return;
+
+    const uniqueCourses = new Set(
+        list.map(function (s) { return String(s.course).trim().toUpperCase(); })
+    );
+    totalStudents.textContent = list.length;
+    totalCourses.textContent = uniqueCourses.size;
+}
+
 // Load students from the server and draw the table.
 // Other members can call renderTable() after create/update/delete;
 // with no argument it keeps whatever is currently in the search box.
@@ -48,6 +61,10 @@ async function renderTable(search) {
     }
 
     students = result.data;
+
+    // Counters show the full list, so only update them when not searching.
+    if (!search) updateCounters(students);
+
     tableBody.replaceChildren();
 
     if (students.length === 0) {
