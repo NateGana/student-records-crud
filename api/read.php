@@ -1,6 +1,39 @@
 <?php
-// Member 3 (John Isidore S. Granada): Read feature
+//John Isidore S. Granada: Read feature
 require_once '../config/db.php';
 
-// TODO: allow GET only, handle optional ?search=text with a prepared
-// statement, sort by name, then respond(['success' => true, 'data' => ...]).
+// Only GET is allowed for reading records.
+if ($_SERVER['REQUEST_METHOD'] !== 'GET') {
+    respond(['success' => false, 'message' => 'Method not allowed'], 405);
+}
+
+// Optional ?search=text (matches name or course). Ignore non-string values
+// such as ?search[]=x, which PHP would otherwise turn into an array.
+$search = (isset($_GET['search']) && is_string($_GET['search'])) ? trim($_GET['search']) : '';
+
+// Escape LIKE wildcards so a typed "%" or "_" is searched literally.
+$like = '%' . addcslashes($search, '\\%_') . '%';
+
+try {
+    // Prepared statement only: user input is never joined into the SQL string.
+    // An empty search becomes '%%', which matches every row.
+    $stmt = $pdo->prepare(
+        'SELECT id, name, course, year_level, created_at
+         FROM students
+         WHERE name LIKE :name OR course LIKE :course
+         ORDER BY name ASC'
+    );
+    $stmt->execute([':name' => $like, ':course' => $like]);
+
+    // MySQL may return numbers as strings; cast them so the JSON is clean.
+    $students = array_map(function ($row) {
+        $row['id'] = (int) $row['id'];
+        $row['year_level'] = (int) $row['year_level'];
+        return $row;
+    }, $stmt->fetchAll());
+
+    respond(['success' => true, 'data' => $students], 200);
+} catch (PDOException $e) {
+    // Do not leak the real database error to the browser.
+    respond(['success' => false, 'message' => 'Failed to read student records'], 500);
+}
