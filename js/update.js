@@ -47,6 +47,7 @@ async function updateStudent(id, data) {
     year_level: Number(data.year_level),
   };
 
+  updateSaveBtn.disabled = true; // prevent double submit
   try {
     const result = await apiRequest("update.php", "PUT", payload);
 
@@ -62,6 +63,8 @@ async function updateStudent(id, data) {
   } catch (error) {
     alert("Could not reach the server. Please try again.");
     console.error(error);
+  } finally {
+    updateSaveBtn.disabled = false;
   }
 }
 
