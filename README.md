@@ -149,6 +149,23 @@ If `database.sql` changes later, the Team Leader will announce it and everyone r
 
 ## API Contracts
 
+## Current Development Status
+
+This repository currently contains the starter project.
+Some features are still under development and will be completed by their assigned members.
+
+| Member | Feature | Files to Complete | Status |
+|---|---|---|---|
+| Gana | Project Setup / Database / Documentation | README.md, database/seed.sql | Starter prepared |
+| Del Rosario | CREATE | api/create.php, js/create.js | Pending |
+| Granada | READ | api/read.php, js/read.js | Pending |
+| Hassan | UPDATE | api/update.php, js/update.js | Pending |
+| Orillenedo | DELETE | api/delete.php, js/delete.js | Pending |
+| Ortiz | Frontend UI / Styling | css/style.css | Pending |
+
+Each member must work on their assigned files using their own Git branch. All changes must be submitted through a Pull Request for review before merging into the main branch.
+
+
 All endpoints accept and return JSON. Every response includes `success` (`true` or `false`). Error responses also include `message`.
 
 | Feature | Endpoint | Method | Owner | Request | Success | Errors |
