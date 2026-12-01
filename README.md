@@ -103,7 +103,7 @@ This follows the professor's lab instructions.
 
 1. Install Docker and start it.
 2. The project must be inside the Docker web folder: `C:\docker-php83\src`.
-3. The default Docker login is user `root` with the password given by the professor's Docker setup. The password in `config/db.php` is currently empty (as in the professor's sample). **If your MySQL password is different, change `config/db.php` on your own laptop only and do NOT commit that change.**
+3. According to the professor's instructions, the default Docker MySQL login is username `root` and password `rootpassword`. The provided `config/db.php` currently uses an empty password. When configuring your local environment, update the password in `config/db.php` if necessary. Any local password changes must not be committed to GitHub.
 4. The app runs at `http://localhost:8083/student-records-crud/`.
 
 ## Cloning the Repository
@@ -279,3 +279,4 @@ git merge main
 - [ ] Delete: asks for confirmation and removes the row
 - [ ] Persistence: records remain after refresh and match phpMyAdmin
 - [ ] Safety: `<b>Test</b>` shows as plain text; `O'Brien` saves without an SQL error
+
