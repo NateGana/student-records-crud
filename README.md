@@ -2,6 +2,9 @@
 
 **Group 8** · Repository: `student-records-crud`
 
+Team motto: TBD
+
+
 ## Project Description
 
 Student Records Manager is a small CRUD web application. It lets users add, view, search, edit and delete student records without reloading the page. The frontend (HTML, CSS, JavaScript) calls PHP endpoints through `fetch()`, and the PHP backend talks to a MySQL/MariaDB database through PDO and returns JSON.
@@ -37,8 +40,8 @@ This project is also a laboratory activity: *Team Code Collaboration with Git & 
 | 2 | Mikaela Denisse J. Del Rosario | CREATE | `feature/create` | `api/create.php`, `js/create.js` |
 | 3 | John Isidore S. Granada | READ | `feature/read` | `api/read.php`, `js/read.js` |
 | 4 | Rhyvac Lawrence B. Hassan | UPDATE | `feature/update` | `api/update.php`, `js/update.js` |
-| 5 | Cyrus Ken D. Orillenedo | DELETE | `feature/delete` | `api/delete.php`, `js/delete.js` |
-| 6 | Crystller B. Ortiz | Frontend UI / CSS styling | `feature/ui-styling` | `css/style.css` |
+| 5 | Crystller B. Ortiz| DELETE | `feature/delete` | `api/delete.php`, `js/delete.js` |
+| 6 | Cyrus Ken D. Orillenedo  | Frontend UI / CSS styling | `feature/ui-styling` | `css/style.css` |
 
 **Reviewer assignments** (from the professor's table): Member 1 reviews Member 5, Member 2 reviews Member 3, Member 3 reviews Member 4, Member 4 reviews Member 2, Member 5 reviews Member 1. Who reviews Member 6's PR is still to be decided by the group.
 
