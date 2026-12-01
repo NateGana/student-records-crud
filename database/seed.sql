@@ -1,5 +1,8 @@
+
 -- Sample data for testing (all names are fictional).
--- Import database.sql first, then this file.
+-- Import database/database.sql first to create the database and table.
+-- Import this file only once to avoid duplicate sample records.
+
 USE student_records;
 
 INSERT INTO students (name, course, year_level) VALUES
