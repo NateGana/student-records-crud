@@ -133,6 +133,9 @@ button {
 
 /* TABLE */
 
+.odd{
+    background-color: gray;
+}
 .table-wrapper {
     width: 100%;
     overflow-x: auto;
@@ -142,10 +145,13 @@ table {
     width: 100%;
     border-collapse: collapse;
     min-width: 600px;
+    background: rgb(214, 212, 212);
+    border-radius: 12px;
+    overflow: hidden;
 }
 
 thead {
-    background: #f8f9fc;
+    background: rgb(143, 191, 247) !important;
 }
 
 th {
@@ -163,9 +169,6 @@ td {
     font-size: 14px;
 }
 
-tbody tr:hover {
-    background: #fafbfe;
-}
 
 .student-name {
     font-weight: 600;
