@@ -2,6 +2,9 @@
 
 **Group 8** · Repository: `student-records-crud`
 
+Team motto: TBD
+
+
 ## Project Description
 
 Student Records Manager is a small CRUD web application. It lets users add, view, search, edit and delete student records without reloading the page. The frontend (HTML, CSS, JavaScript) calls PHP endpoints through `fetch()`, and the PHP backend talks to a MySQL/MariaDB database through PDO and returns JSON.
