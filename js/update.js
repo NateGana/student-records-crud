@@ -26,15 +26,18 @@ function startEdit(id) {
     return;
   }
 
+  // Open the modal first (it clears the form), then fill in the data
+  if (typeof openStudentModal === "function") openStudentModal();
+
   updateIdInput.value = student.id;
   updateNameInput.value = student.name;
   updateCourseInput.value = student.course;
   updateYearInput.value = student.year_level;
 
+  document.getElementById("modal-title").textContent = "Edit Student";
   updateSaveBtn.textContent = "Update Student";
   updateCancelBtn.hidden = false;
 
-  updateForm.scrollIntoView({ behavior: "smooth", block: "start" });
   updateNameInput.focus();
 }
 
@@ -58,6 +61,7 @@ async function updateStudent(id, data) {
 
     if (typeof resetForm === "function") resetForm(); // Member 2's helper
     exitEditMode();
+    if (typeof closeStudentModal === "function") closeStudentModal();
     await renderTable();
     return result;
   } catch (error) {
